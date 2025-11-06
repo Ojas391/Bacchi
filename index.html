@@ -1,256 +1,155 @@
-import { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Heart, Sparkles, Camera, MessageCircleHeart, Flower2 } from "lucide-react";
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Bacchi 💖</title>
+  <!-- Tailwind via CDN (no build step needed) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="theme-color" content="#fda4af" />
+  <style>
+    /* Smooth fade/slide transitions */
+    .page { opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
+    .page.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    /* Floating emoji background */
+    .float-emoji { position: absolute; bottom: -2.5rem; opacity: .6; animation: rise 16s linear infinite; }
+    @keyframes rise { from { transform: translateY(0); opacity:.4 } to { transform: translateY(-90vh); opacity:0 } }
+    /* Cute pop */
+    .pop { transform: scale(.96); animation: pop .5s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes pop { to { transform: scale(1) } }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-pink-50 via-rose-50 to-sky-50 text-gray-800 relative overflow-hidden">
 
-// Mobile-first, cute 3-page micro-site for proposing to "Bacchi"
-// Uses Tailwind (preloaded in this environment), Framer Motion for smooth animations,
-// and a simple in-component "router".
+  <!-- Floating emojis (background) -->
+  <div id="bg" class="pointer-events-none absolute inset-0 z-0"></div>
 
-export default function ProposalForBacchi() {
-  const [page, setPage] = useState("home");
-
-  return (
-    <div className="min-h-screen w-full bg-gradient-to-b from-pink-50 via-rose-50 to-sky-50 text-gray-800 relative overflow-hidden">
-      {/* Floating emoji background */}
-      <FloatingEmojis />
-
-      {/* Header */}
-      <header className="sticky top-0 z-20 flex items-center justify-between px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-white/40 bg-white/70 shadow-sm">
-        <div className="flex items-center gap-2">
-          <motion.span initial={{ rotate: -30, scale: 0 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: "spring", stiffness: 200, damping: 12 }}>
-            <Heart className="w-6 h-6 text-rose-500" fill="#ef4444" />
-          </motion.span>
-          <h1 className="font-semibold tracking-tight">For <span className="text-rose-600">Bacchi</span> 💖</h1>
-        </div>
-        <Sparkles className="w-5 h-5 text-amber-500" />
-      </header>
-
-      {/* Content */}
-      <main className="px-4 pb-24 pt-4">
-        <AnimatePresence mode="wait">
-          {page === "home" && <Home key="home" onNext={() => setPage("moments")} />}
-          {page === "moments" && <Moments key="moments" onNext={() => setPage("ask")} onBack={() => setPage("home")} />}
-          {page === "ask" && <Ask key="ask" onBack={() => setPage("moments")} />}
-        </AnimatePresence>
-      </main>
-
-      {/* Bottom Nav */}
-      <nav className="fixed bottom-3 left-0 right-0 mx-auto max-w-sm rounded-2xl bg-white/80 shadow-lg backdrop-blur p-2 z-30">
-        <div className="grid grid-cols-3 gap-1">
-          <TabButton label="Home" icon={<Flower2 className="w-5 h-5" />} active={page === "home"} onClick={() => setPage("home")} />
-          <TabButton label="Moments" icon={<Camera className="w-5 h-5" />} active={page === "moments"} onClick={() => setPage("moments")} />
-          <TabButton label="Ask" icon={<MessageCircleHeart className="w-5 h-5" />} active={page === "ask"} onClick={() => setPage("ask")} />
-        </div>
-      </nav>
+  <!-- Header -->
+  <header class="sticky top-0 z-20 flex items-center justify-between px-4 py-3 backdrop-blur bg-white/70 shadow-sm">
+    <div class="flex items-center gap-2">
+      <span class="text-rose-500 text-xl">❤️</span>
+      <h1 class="font-semibold tracking-tight">For <span class="text-rose-600">Bacchi</span> 💖</h1>
     </div>
-  );
-}
+    <span class="text-amber-500">✨</span>
+  </header>
 
-function TabButton({ label, icon, active, onClick }) {
-  return (
-    <button
-      onClick={onClick}
-      className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm transition-all ${
-        active ? "bg-rose-100 text-rose-700 shadow" : "text-gray-600 hover:bg-gray-100"
-      }`}
-    >
-      {icon}
-      <span>{label}</span>
-    </button>
-  );
-}
-
-function Home({ onNext }) {
-  return (
-    <motion.section
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12 }}
-      transition={{ duration: 0.4 }}
-      className="max-w-sm mx-auto"
-    >
-      <div className="text-center">
-        <motion.div initial={{ scale: 0.8 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 120, damping: 10 }}>
-          <h2 className="text-3xl font-extrabold tracking-tight leading-tight">
-            Hi <span className="text-rose-600">Bacchi</span> 🫶
-          </h2>
-        </motion.div>
-        <p className="mt-3 text-base leading-relaxed">
-          You make my world brighter than a thousand fairy lights ✨. Every little moment with you feels like a soft song, warm tea, and a sky full of stars.
+  <!-- Main content -->
+  <main class="px-4 pb-28 pt-4 relative z-10 max-w-sm mx-auto">
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <div class="text-center pop">
+        <h2 class="text-3xl font-extrabold leading-tight">Hi <span class="text-rose-600">Bacchi</span> 🫶</h2>
+        <p class="mt-3 text-base leading-relaxed">
+          You make my world brighter than a thousand fairy lights ✨. Every little moment with you feels like a soft song,
+          warm tea, and a sky full of stars.
         </p>
-
-        <motion.div className="mt-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
-          <img
-            src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1400&auto=format&fit=crop"
-            alt="Cute hearts"
-            className="w-full rounded-2xl shadow-md object-cover h-48"
-          />
-        </motion.div>
-
-        <motion.button
-          onClick={onNext}
-          whileTap={{ scale: 0.95 }}
-          whileHover={{ y: -2 }}
-          className="mt-6 w-full rounded-2xl bg-rose-500 text-white font-semibold py-3 shadow-lg"
-        >
+        <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1400&auto=format&fit=crop" alt="Cute hearts"
+             class="w-full rounded-2xl shadow-md object-cover h-48 mt-6"/>
+        <button data-goto="moments" class="mt-6 w-full rounded-2xl bg-rose-500 text-white font-semibold py-3 shadow-lg active:scale-95">
           continue ➜
-        </motion.button>
-
-        <p className="mt-3 text-sm text-gray-500">(small, cute & made just for you) 💐</p>
+        </button>
+        <p class="mt-3 text-sm text-gray-500">(small, cute & made just for you) 💐</p>
       </div>
-    </motion.section>
-  );
-}
+    </section>
 
-function Moments({ onNext, onBack }) {
-  const cards = [
-    { emoji: "🌅", title: "Sunrise chats", text: "Your good morning texts = instant sunshine." },
-    { emoji: "🍰", title: "Sweet tooth twins", text: "Sharing desserts with you is my love language." },
-    { emoji: "🎧", title: "Our playlist", text: "Every song reminds me of your smile." },
-  ];
-
-  return (
-    <motion.section
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12 }}
-      transition={{ duration: 0.4 }}
-      className="max-w-sm mx-auto"
-    >
-      <h3 className="text-xl font-bold text-center">Little Moments I Love with You, <span className="text-rose-600">Bacchi</span> 💞</h3>
-
-      <div className="mt-4 grid gap-3">
-        {cards.map((c, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.05 * i }}
-            className="rounded-2xl bg-white/80 backdrop-blur p-4 shadow"
-          >
-            <div className="flex items-center gap-3">
-              <span className="text-2xl" aria-hidden>{c.emoji}</span>
-              <div>
-                <p className="font-semibold">{c.title}</p>
-                <p className="text-sm text-gray-600">{c.text}</p>
-              </div>
-            </div>
-          </motion.div>
-        ))}
+    <!-- MOMENTS -->
+    <section id="moments" class="page">
+      <h3 class="text-xl font-bold text-center">Little Moments I Love with You, <span class="text-rose-600">Bacchi</span> 💞</h3>
+      <div id="cards" class="mt-4 grid gap-3"></div>
+      <div class="mt-5 flex gap-2">
+        <button data-goto="home" class="flex-1 rounded-xl border border-gray-300 py-2">◀ back</button>
+        <button data-goto="ask" class="flex-1 rounded-xl bg-rose-500 text-white py-2 font-semibold">next ▶</button>
       </div>
+    </section>
 
-      <div className="mt-5 flex gap-2">
-        <button onClick={onBack} className="flex-1 rounded-xl border border-gray-300 py-2">◀ back</button>
-        <button onClick={onNext} className="flex-1 rounded-xl bg-rose-500 text-white py-2 font-semibold">next ▶</button>
+    <!-- ASK -->
+    <section id="ask" class="page text-center">
+      <h3 class="text-2xl font-extrabold">So… <span class="text-rose-600">Bacchi</span> 💗</h3>
+      <p class="mt-2">Will you be my person? Today, tomorrow, and all the little in-betweens ✨</p>
+      <div id="ask-buttons" class="mt-6 flex items-center justify-center gap-3 h-24 relative">
+        <button id="yes" class="rounded-2xl bg-emerald-500 text-white font-semibold px-6 py-3 shadow-md active:scale-95">
+          Yes! 🥰
+        </button>
+        <button id="umm" class="rounded-2xl bg-gray-200 text-gray-700 font-medium px-5 py-3">
+          Ummm… 🤭
+        </button>
       </div>
-    </motion.section>
-  );
-}
+      <div id="yay" class="hidden mt-6">
+        <div id="confetti" class="relative h-28"></div>
+        <p class="mt-4 text-lg font-bold">Yaaay! You said YES! 🎉💖</p>
+        <p class="text-sm text-gray-600">I promise to keep you smiling, always. — Yours 🌙</p>
+      </div>
+      <button data-goto="moments" class="mt-6 rounded-xl border border-gray-300 px-4 py-2">◀ see moments again</button>
+      <p class="mt-3 text-xs text-gray-500">Made with love, specifically for <span class="text-rose-500">Bacchi</span> 💌</p>
+    </section>
+  </main>
 
-function Ask({ onBack }) {
-  const [hovered, setHovered] = useState(false);
-  const [answered, setAnswered] = useState(false);
-
-  return (
-    <motion.section
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12 }}
-      transition={{ duration: 0.4 }}
-      className="max-w-sm mx-auto text-center"
-    >
-      <h3 className="text-2xl font-extrabold">So… <span className="text-rose-600">Bacchi</span> 💗</h3>
-      <p className="mt-2">Will you be my person? Today, tomorrow, and all the little in-betweens ✨</p>
-
-      {!answered ? (
-        <div className="mt-6 flex items-center justify-center gap-3 h-24 relative">
-          <motion.button
-            onClick={() => setAnswered(true)}
-            whileTap={{ scale: 0.95 }}
-            className="rounded-2xl bg-emerald-500 text-white font-semibold px-6 py-3 shadow-md"
-          >
-            Yes! 🥰
-          </motion.button>
-
-          {/* Playful evasive button */}
-          <motion.button
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
-            animate={hovered ? { x: [0, 40, -40, 0] } : { x: 0 }}
-            transition={{ duration: 1.2 }}
-            className="rounded-2xl bg-gray-200 text-gray-700 font-medium px-5 py-3"
-          >
-            Ummm… 🤭
-          </motion.button>
-        </div>
-      ) : (
-        <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          className="mt-6"
-        >
-          <ConfettiHearts />
-          <p className="mt-4 text-lg font-bold">Yaaay! You said YES! 🎉💖</p>
-          <p className="text-sm text-gray-600">I promise to keep you smiling, always. — Yours 🌙</p>
-        </motion.div>
-      )}
-
-      <button onClick={onBack} className="mt-6 rounded-xl border border-gray-300 px-4 py-2">◀ see moments again</button>
-
-      <p className="mt-3 text-xs text-gray-500">Made with love, specifically for <span className="text-rose-500">Bacchi</span> 💌</p>
-    </motion.section>
-  );
-}
-
-function ConfettiHearts() {
-  const pieces = useMemo(() => Array.from({ length: 18 }, (_, i) => i), []);
-  return (
-    <div className="relative h-28">
-      {pieces.map((i) => (
-        <motion.span
-          key={i}
-          className="absolute text-xl select-none"
-          initial={{ x: 0, y: 0, opacity: 0 }}
-          animate={{
-            x: (Math.random() * 120 - 60),
-            y: (Math.random() * 80 + 20),
-            opacity: 1,
-            rotate: Math.random() * 180,
-          }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-          style={{ left: "50%", top: 0 }}
-        >
-          {i % 3 === 0 ? "💖" : i % 3 === 1 ? "💘" : "💞"}
-        </motion.span>
-      ))}
+  <!-- Bottom Nav -->
+  <nav class="fixed bottom-3 left-0 right-0 mx-auto max-w-sm rounded-2xl bg-white/80 shadow-lg backdrop-blur p-2 z-30">
+    <div class="grid grid-cols-3 gap-1">
+      <button data-goto="home" class="tab flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm text-gray-600 hover:bg-gray-100" aria-label="Home">🌸 <span>Home</span></button>
+      <button data-goto="moments" class="tab flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm text-gray-600 hover:bg-gray-100" aria-label="Moments">📸 <span>Moments</span></button>
+      <button data-goto="ask" class="tab flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm text-gray-600 hover:bg-gray-100" aria-label="Ask">💌 <span>Ask</span></button>
     </div>
-  );
-}
+  </nav>
 
-function FloatingEmojis() {
-  const items = useMemo(
-    () => ["💖", "✨", "🫶", "🌸", "💕", "🌙", "🎀", "💐"].map((e, i) => ({
-      e,
-      left: `${8 + i * 12}%`,
-      delay: i * 0.6,
-    })),
-    []
-  );
+  <script>
+    // Simple router for 3 tiny pages
+    const pages = ["home","moments","ask"]; const show = id => {
+      pages.forEach(p => document.getElementById(p).classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      // update active tab style
+      document.querySelectorAll('.tab').forEach(btn => {
+        btn.classList.toggle('bg-rose-100', btn.dataset.goto === id);
+        btn.classList.toggle('text-rose-700', btn.dataset.goto === id);
+        btn.classList.toggle('shadow', btn.dataset.goto === id);
+      });
+    };
+    document.querySelectorAll('[data-goto]').forEach(btn => btn.addEventListener('click', e => show(e.currentTarget.dataset.goto)));
 
-  return (
-    <div className="pointer-events-none absolute inset-0 z-0">
-      {items.map((it, idx) => (
-        <motion.span
-          key={idx}
-          className="absolute text-xl opacity-60"
-          style={{ left: it.left, bottom: "-2rem" }}
-          initial={{ y: 0, opacity: 0.4 }}
-          animate={{ y: -800, opacity: [0.4, 0.9, 0] }}
-          transition={{ duration: 18, repeat: Infinity, delay: it.delay }}
-        >
-          {it.e}
-        </motion.span>
-      ))}
-    </div>
-  );
-}
+    // Floating background emojis
+    const bg = document.getElementById('bg');
+    const emojis = ["💖","✨","🫶","🌸","💕","🌙","🎀","💐"]; let i=0;
+    for (let k=0;k<16;k++) { const s=document.createElement('span'); s.textContent=emojis[i++%emojis.length]; s.className='float-emoji'; s.style.left=(5 + (k*6%90))+'%'; s.style.animationDelay=(k*.7)+'s'; s.style.fontSize=(18+ (k%4)*4)+'px'; bg.appendChild(s); }
+
+    // Moments cards
+    const cards=[
+      {e:"🌅",t:"Sunrise chats",d:"Your good morning texts = instant sunshine."},
+      {e:"🍰",t:"Sweet tooth twins",d:"Sharing desserts with you is my love language."},
+      {e:"🎧",t:"Our playlist",d:"Every song reminds me of your smile."}
+    ];
+    const wrap=document.getElementById('cards');
+    cards.forEach((c,idx)=>{
+      const card=document.createElement('div');
+      card.className='rounded-2xl bg-white/80 backdrop-blur p-4 shadow flex items-center gap-3';
+      card.style.transitionDelay = (idx*60)+'ms';
+      card.innerHTML=`<span class="text-2xl">${c.e}</span><div><p class="font-semibold">${c.t}</p><p class="text-sm text-gray-600">${c.d}</p></div>`;
+      wrap.appendChild(card);
+      setTimeout(()=>card.classList.add('pop'), 60*idx);
+    });
+
+    // Ask page playful buttons
+    const umm=document.getElementById('umm'); const yes=document.getElementById('yes'); const yay=document.getElementById('yay'); const askBtns=document.getElementById('ask-buttons');
+    umm.addEventListener('mouseenter',()=>{ umm.style.transform='translateX(' + (Math.random()*120-60) + 'px)'; umm.style.transition='transform 800ms'; });
+    yes.addEventListener('click',()=>{
+      askBtns.classList.add('hidden'); yay.classList.remove('hidden'); dropConfetti();
+    });
+
+    // Confetti hearts
+    function dropConfetti(){
+      const box=document.getElementById('confetti'); box.innerHTML='';
+      const pieces=24; const hearts=['💖','💘','💞'];
+      for(let i=0;i<pieces;i++){
+        const s=document.createElement('span'); s.textContent=hearts[i%hearts.length]; s.style.position='absolute'; s.style.left='50%'; s.style.top='0'; s.style.fontSize=(18+Math.random()*12)+'px';
+        s.style.transform='translate(-50%,0)'; s.style.opacity='0';
+        box.appendChild(s);
+        const dx=(Math.random()*140-70); const dy=(Math.random()*90+30);
+        s.animate([
+          { transform:'translate(-50%,0) rotate(0deg)', opacity:.0 },
+          { transform:`translate(calc(-50% + ${dx}px), ${dy}px) rotate(${Math.random()*360}deg)`, opacity:1 }
+        ], { duration:1200, easing:'cubic-bezier(.2,.7,.2,1)', fill:'forwards' });
+      }
+    }
+  </script>
+</body>
+</html>
