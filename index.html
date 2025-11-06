@@ -1,0 +1,256 @@
+import { useState, useMemo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Heart, Sparkles, Camera, MessageCircleHeart, Flower2 } from "lucide-react";
+
+// Mobile-first, cute 3-page micro-site for proposing to "Bacchi"
+// Uses Tailwind (preloaded in this environment), Framer Motion for smooth animations,
+// and a simple in-component "router".
+
+export default function ProposalForBacchi() {
+  const [page, setPage] = useState("home");
+
+  return (
+    <div className="min-h-screen w-full bg-gradient-to-b from-pink-50 via-rose-50 to-sky-50 text-gray-800 relative overflow-hidden">
+      {/* Floating emoji background */}
+      <FloatingEmojis />
+
+      {/* Header */}
+      <header className="sticky top-0 z-20 flex items-center justify-between px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-white/40 bg-white/70 shadow-sm">
+        <div className="flex items-center gap-2">
+          <motion.span initial={{ rotate: -30, scale: 0 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: "spring", stiffness: 200, damping: 12 }}>
+            <Heart className="w-6 h-6 text-rose-500" fill="#ef4444" />
+          </motion.span>
+          <h1 className="font-semibold tracking-tight">For <span className="text-rose-600">Bacchi</span> 💖</h1>
+        </div>
+        <Sparkles className="w-5 h-5 text-amber-500" />
+      </header>
+
+      {/* Content */}
+      <main className="px-4 pb-24 pt-4">
+        <AnimatePresence mode="wait">
+          {page === "home" && <Home key="home" onNext={() => setPage("moments")} />}
+          {page === "moments" && <Moments key="moments" onNext={() => setPage("ask")} onBack={() => setPage("home")} />}
+          {page === "ask" && <Ask key="ask" onBack={() => setPage("moments")} />}
+        </AnimatePresence>
+      </main>
+
+      {/* Bottom Nav */}
+      <nav className="fixed bottom-3 left-0 right-0 mx-auto max-w-sm rounded-2xl bg-white/80 shadow-lg backdrop-blur p-2 z-30">
+        <div className="grid grid-cols-3 gap-1">
+          <TabButton label="Home" icon={<Flower2 className="w-5 h-5" />} active={page === "home"} onClick={() => setPage("home")} />
+          <TabButton label="Moments" icon={<Camera className="w-5 h-5" />} active={page === "moments"} onClick={() => setPage("moments")} />
+          <TabButton label="Ask" icon={<MessageCircleHeart className="w-5 h-5" />} active={page === "ask"} onClick={() => setPage("ask")} />
+        </div>
+      </nav>
+    </div>
+  );
+}
+
+function TabButton({ label, icon, active, onClick }) {
+  return (
+    <button
+      onClick={onClick}
+      className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm transition-all ${
+        active ? "bg-rose-100 text-rose-700 shadow" : "text-gray-600 hover:bg-gray-100"
+      }`}
+    >
+      {icon}
+      <span>{label}</span>
+    </button>
+  );
+}
+
+function Home({ onNext }) {
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -12 }}
+      transition={{ duration: 0.4 }}
+      className="max-w-sm mx-auto"
+    >
+      <div className="text-center">
+        <motion.div initial={{ scale: 0.8 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 120, damping: 10 }}>
+          <h2 className="text-3xl font-extrabold tracking-tight leading-tight">
+            Hi <span className="text-rose-600">Bacchi</span> 🫶
+          </h2>
+        </motion.div>
+        <p className="mt-3 text-base leading-relaxed">
+          You make my world brighter than a thousand fairy lights ✨. Every little moment with you feels like a soft song, warm tea, and a sky full of stars.
+        </p>
+
+        <motion.div className="mt-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
+          <img
+            src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1400&auto=format&fit=crop"
+            alt="Cute hearts"
+            className="w-full rounded-2xl shadow-md object-cover h-48"
+          />
+        </motion.div>
+
+        <motion.button
+          onClick={onNext}
+          whileTap={{ scale: 0.95 }}
+          whileHover={{ y: -2 }}
+          className="mt-6 w-full rounded-2xl bg-rose-500 text-white font-semibold py-3 shadow-lg"
+        >
+          continue ➜
+        </motion.button>
+
+        <p className="mt-3 text-sm text-gray-500">(small, cute & made just for you) 💐</p>
+      </div>
+    </motion.section>
+  );
+}
+
+function Moments({ onNext, onBack }) {
+  const cards = [
+    { emoji: "🌅", title: "Sunrise chats", text: "Your good morning texts = instant sunshine." },
+    { emoji: "🍰", title: "Sweet tooth twins", text: "Sharing desserts with you is my love language." },
+    { emoji: "🎧", title: "Our playlist", text: "Every song reminds me of your smile." },
+  ];
+
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -12 }}
+      transition={{ duration: 0.4 }}
+      className="max-w-sm mx-auto"
+    >
+      <h3 className="text-xl font-bold text-center">Little Moments I Love with You, <span className="text-rose-600">Bacchi</span> 💞</h3>
+
+      <div className="mt-4 grid gap-3">
+        {cards.map((c, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05 * i }}
+            className="rounded-2xl bg-white/80 backdrop-blur p-4 shadow"
+          >
+            <div className="flex items-center gap-3">
+              <span className="text-2xl" aria-hidden>{c.emoji}</span>
+              <div>
+                <p className="font-semibold">{c.title}</p>
+                <p className="text-sm text-gray-600">{c.text}</p>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+
+      <div className="mt-5 flex gap-2">
+        <button onClick={onBack} className="flex-1 rounded-xl border border-gray-300 py-2">◀ back</button>
+        <button onClick={onNext} className="flex-1 rounded-xl bg-rose-500 text-white py-2 font-semibold">next ▶</button>
+      </div>
+    </motion.section>
+  );
+}
+
+function Ask({ onBack }) {
+  const [hovered, setHovered] = useState(false);
+  const [answered, setAnswered] = useState(false);
+
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -12 }}
+      transition={{ duration: 0.4 }}
+      className="max-w-sm mx-auto text-center"
+    >
+      <h3 className="text-2xl font-extrabold">So… <span className="text-rose-600">Bacchi</span> 💗</h3>
+      <p className="mt-2">Will you be my person? Today, tomorrow, and all the little in-betweens ✨</p>
+
+      {!answered ? (
+        <div className="mt-6 flex items-center justify-center gap-3 h-24 relative">
+          <motion.button
+            onClick={() => setAnswered(true)}
+            whileTap={{ scale: 0.95 }}
+            className="rounded-2xl bg-emerald-500 text-white font-semibold px-6 py-3 shadow-md"
+          >
+            Yes! 🥰
+          </motion.button>
+
+          {/* Playful evasive button */}
+          <motion.button
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            animate={hovered ? { x: [0, 40, -40, 0] } : { x: 0 }}
+            transition={{ duration: 1.2 }}
+            className="rounded-2xl bg-gray-200 text-gray-700 font-medium px-5 py-3"
+          >
+            Ummm… 🤭
+          </motion.button>
+        </div>
+      ) : (
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          className="mt-6"
+        >
+          <ConfettiHearts />
+          <p className="mt-4 text-lg font-bold">Yaaay! You said YES! 🎉💖</p>
+          <p className="text-sm text-gray-600">I promise to keep you smiling, always. — Yours 🌙</p>
+        </motion.div>
+      )}
+
+      <button onClick={onBack} className="mt-6 rounded-xl border border-gray-300 px-4 py-2">◀ see moments again</button>
+
+      <p className="mt-3 text-xs text-gray-500">Made with love, specifically for <span className="text-rose-500">Bacchi</span> 💌</p>
+    </motion.section>
+  );
+}
+
+function ConfettiHearts() {
+  const pieces = useMemo(() => Array.from({ length: 18 }, (_, i) => i), []);
+  return (
+    <div className="relative h-28">
+      {pieces.map((i) => (
+        <motion.span
+          key={i}
+          className="absolute text-xl select-none"
+          initial={{ x: 0, y: 0, opacity: 0 }}
+          animate={{
+            x: (Math.random() * 120 - 60),
+            y: (Math.random() * 80 + 20),
+            opacity: 1,
+            rotate: Math.random() * 180,
+          }}
+          transition={{ duration: 1.2, ease: "easeOut" }}
+          style={{ left: "50%", top: 0 }}
+        >
+          {i % 3 === 0 ? "💖" : i % 3 === 1 ? "💘" : "💞"}
+        </motion.span>
+      ))}
+    </div>
+  );
+}
+
+function FloatingEmojis() {
+  const items = useMemo(
+    () => ["💖", "✨", "🫶", "🌸", "💕", "🌙", "🎀", "💐"].map((e, i) => ({
+      e,
+      left: `${8 + i * 12}%`,
+      delay: i * 0.6,
+    })),
+    []
+  );
+
+  return (
+    <div className="pointer-events-none absolute inset-0 z-0">
+      {items.map((it, idx) => (
+        <motion.span
+          key={idx}
+          className="absolute text-xl opacity-60"
+          style={{ left: it.left, bottom: "-2rem" }}
+          initial={{ y: 0, opacity: 0.4 }}
+          animate={{ y: -800, opacity: [0.4, 0.9, 0] }}
+          transition={{ duration: 18, repeat: Infinity, delay: it.delay }}
+        >
+          {it.e}
+        </motion.span>
+      ))}
+    </div>
+  );
+}
